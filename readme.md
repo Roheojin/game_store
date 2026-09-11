@@ -1,21 +1,17 @@
-project/
-│
-├── main.py
-│
-├── game1/
-│   └── game1.py          ← A
-│
-├── game2/
-│   └── game2.py          ← B
-│
-├── game3/
-│   └── game3.py          ← C
-│
-├── shop/
-│   ├── shop.py           ← 너
-│   └── item.py           ← 너
-│
-├── coin_manager.py       ← 공통
-│
-└── data/
-    └── player.json       ← 공통 데이터
+# Game Center
+
+```
+PythonProject/
+├── main.py                 # 프로그램 진입점과 전체 메뉴
+├── common/                 # 로그인과 공통 설정
+├── games/                  # 야구, 배스킨라빈스, 묵찌빠, 코인토스
+├── player/                 # 플레이어 데이터와 코인 관리
+├── shopping/               # 상점
+└── data/player.json        # 플레이어 저장 데이터
+```
+
+실행부:
+
+```
+python main.py
+```
