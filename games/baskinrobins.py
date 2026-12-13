@@ -1,7 +1,16 @@
 import random
 
+from player import CoinManager
+
+
+WIN_REWARD = 100
+LOSE_PENALTY = 30
+
 
 class BaskinRobinsGame:
+    def __init__(self, coin_manager=None):
+        self.coin_manager = coin_manager or CoinManager()
+
     def play(self):
         print("=================")
         print("배스킨라빈스 31 !")
@@ -29,7 +38,7 @@ class BaskinRobinsGame:
             if current_number == 31:
                 print("*** YOU LOSE ***")
                 print("31을 말했습니다!")
-                return
+                return self.finish(False)
 
             computer_count = min(random.randint(1, 3), 31 - current_number)
             computer_numbers = list(range(current_number + 1, current_number + computer_count + 1))
@@ -39,7 +48,19 @@ class BaskinRobinsGame:
             if current_number == 31:
                 print("*** YOU WIN ***")
                 print("컴퓨터가 31을 말했습니다!")
-                return
+                return self.finish(True)
+
+    def finish(self, won):
+        if won:
+            self.coin_manager.add_coin(WIN_REWARD)
+            print(f"배스킨라빈스 승리 보상: +{WIN_REWARD}코인")
+        else:
+            if self.coin_manager.use_coin(LOSE_PENALTY):
+                print(f"배스킨라빈스 패배 차감: -{LOSE_PENALTY}코인")
+            else:
+                print("코인이 부족해 패배 차감은 적용되지 않았습니다.")
+        print(f"현재 코인: {self.coin_manager.get_coin()}개")
+        return won
 
 
 def get_user_number():
